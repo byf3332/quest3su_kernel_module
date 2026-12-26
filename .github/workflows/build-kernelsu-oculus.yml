@@ -316,7 +316,8 @@ jobs:
             -C /opt/ddk/kdir/android13-5.10 \
             M="$MDIR" \
             modules \
-            CONFIG_KSU=m KBUILD_MODPOST_WARN=1 \
+            CONFIG_KSU=m CONFIG_KSU_TRACEPOINT_HOOK=y KBUILD_MODPOST_WARN=1 \
+            KCFLAGS="${KCFLAGS:-} -DCONFIG_KSU_TRACEPOINT_HOOK" \
             REAL_CC="$GITHUB_WORKSPACE/toolchain/${{ env.CLANG_VERSION }}/bin/clang" \
             -j"$(nproc)"
           ls -lh "$MDIR/kernelsu.ko"
