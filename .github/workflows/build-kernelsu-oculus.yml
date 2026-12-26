@@ -393,8 +393,8 @@ jobs:
 
       - name: Setup rust toolchain
         run: |
-          rustup update stable
-          rustup target add aarch64-linux-android
+          rustup toolchain install nightly --profile minimal
+          rustup target add --toolchain nightly aarch64-linux-android
 
       - name: Rust cache
         uses: Swatinem/rust-cache@v2
@@ -451,7 +451,7 @@ jobs:
           set -euxo pipefail
           cd kernelsu
           source .github/scripts/setup-rust-build.sh aarch64-linux-android 26
-          cargo build --target aarch64-linux-android --release --manifest-path userspace/ksud/Cargo.toml
+          cargo +nightly build --target aarch64-linux-android --release --manifest-path userspace/ksud/Cargo.toml
 
       - name: Verify embedded kernelsu.ko
         run: |
